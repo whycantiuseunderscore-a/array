@@ -6,6 +6,7 @@ Running: <input type="checkbox" id="numberRunning" checked></input><br>
 <button onclick="speed/=2;">/2 Speed</button><br>
 <button onclick="speed=1; t=0;">Reset</button><br>
 <button onclick="speed=-speed;">Reverse</button><br>
+<p id="speed">Speed: 0</p><br>
 <p><font size="5" id="number"></font></p>
 <script>
 var t=0;
@@ -57,11 +58,11 @@ function LinArraySolve(Array) { // Array is of the form ...[a,b,c,...](number)
 	if (activeArray[0]==1 && activeArray.length==1) {
 		if (numberArray < 10 && precisionDigits > 1) {
 			resultNumber=10**numberArray;
-			if (resultNumber >= 10000) {
+			if (resultNumber >= 10000000000) {
 				precisionDigits=0;//finishedArray = true;
 			}
 			return removedArray + "(" + resultNumber + ")";
-		} else if (numberArray < 10000 && precisionDigits > 3) {
+		} else if (numberArray < 10000000000 && precisionDigits > 3) {
 			precisionDigits=0;
 			return removedArray + "(" + ((10**(numberArray%1)).toFixed(3) + "xe" + Math.floor(numberArray)) + ")"
 		} else {
@@ -211,6 +212,7 @@ function displayNumber() {
 	}
 	finalNumber // for unan
 	document.getElementById("number").innerHTML = finalNumber;
+	document.getElementById("speed").innerHTML = "Speed: " + speed;
 }
 setInterval(displayNumber, 1000/30);
 setInterval(save, 100);
